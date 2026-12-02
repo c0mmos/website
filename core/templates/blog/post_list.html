@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts</title>
+</head>
+<body>
+    <h1>Posts</h1>
+    <ul>
+    {% for post in object_list %}
+        <a href="{% url 'blog:post-detail' pk=post.id %}"><li>{{ post.title|title }}</li></a><
+        <small>{{ post.author }} - {{ post.published_date|date }}</small>
+    {% empty %}
+        <li>No articles yet.</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
